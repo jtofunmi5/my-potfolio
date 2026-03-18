@@ -1,0 +1,62 @@
+import React from 'react';
+
+const About = () => {
+  return (
+    <section id="about" className="py-24 px-6 bg-gray-400">
+       
+
+      <div className="max-w-7xl mx-auto">
+        
+        <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-12 tracking-tight">
+           <span className="text-blue-600">ABOUT ME</span> 
+        </h2>
+
+       
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+         
+          <div className="md:col-span-2 bg-gray-400 p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col justify-center">
+            <h3 className="text-2xl font-bold text-slate-800 mb-4">From Caregiving to Coding</h3>
+            <p className="text-slate-600 leading-relaxed text-lg">
+              I’m a Full-Stack Developer who believes code should solve real-world problems, not just pass tests. My journey started in caregiving, which taught me that the best software is built with empathy for the person using it. Whether I’m architecting a MERN-stack appointment system or styling a pixel-perfect interface with Tailwind, I’m focused on building tools that make life easier.
+            </p>
+          </div>
+
+          
+          <div className="bg-blue-900 p-8 rounded-3xl shadow-lg text-white">
+            <h3 className="text-2xl font-bold mb-4">My Tech Stack Skills</h3>
+            <div className="flex flex-wrap gap-2">
+              {['HTML', 'CSS', 'MondoDB', 'EXPRESS', 'REACT', 'NODE.JS', 'TAILWIND', 'VITE', 'JAVASCRIPT', 'MySQL', 'Git', 'JWT', 'Ai ILLUSTRATOR'].map((tech) => (
+                <span key={tech} className="bg-white/20 px-3 py-1 rounded-full text-sm font-medium">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          
+          <div className="bg-slate-900 p-8 rounded-3xl text-white">
+            <h3 className="text-xl font-bold mb-2">Beyond the Terminal</h3>
+            <p className="text-slate-400 text-sm">
+              When I'm not debugging, you'll find me on the pitch in **EA Sports FC** or experimenting with **3D modeling in Blender** for VRChat avatars.
+            </p>
+          </div>
+
+         
+          <div className="md:col-span-2 bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex items-center justify-between">
+            <div>
+              <p className="text-slate-400 uppercase text-xs font-bold tracking-widest">Currently</p>
+              <p className="text-slate-800 text-xl font-semibold">Available for Freelance on Fiverr</p>
+            </div>
+            <div className="h-12 w-12 bg-green-100 rounded-full flex items-center justify-center animate-pulse">
+              <div className="h-4 w-4 bg-green-500 rounded-full"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;
