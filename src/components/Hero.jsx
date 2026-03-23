@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+
 const Hero = ({ name }) => {
   return (
     <section id="home" className="relative h-screen w-full flex flex-col items-center justify-center px-6 overflow-hidden">
@@ -9,7 +10,7 @@ const Hero = ({ name }) => {
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
         style={{ 
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3)), url('https://michaelking.vercel.app/static/media/nikita-kachanovsky-OVbeSXRk_9E-unsplash.61d62b90696a528ad44a.jpg')` 
+          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3)), url("/assets/HeroBg.png")` 
         }}
       ></div>
     
@@ -17,7 +18,7 @@ const Hero = ({ name }) => {
       <div className="relative z-10 text-center animate-in fade-in duration-1000">
         <motion.h1 
         
-        initial={{ opacity: 0,x:-100, scale:0.9 }}
+        initial={{ opacity: 0,x:-10, scale:0.9 }}
           animate={{ opacity: 1,x: 0, y: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
         className="text-5xl   md:text-8xl font-bold text-white leading-tight">

@@ -7,6 +7,7 @@ import Projects from './components/Project';
 import Services from './components/Services';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ScrollToTop from './components/Arrow';
 
 function App() {
   const [name, setName] = useState("");
@@ -26,14 +27,14 @@ function App() {
         <LandingPage onProceed={handleProceed} />
       ) : (
         <>
-        <Navbar name={name} />
-          {/* This is where the rest of your site lives */}
+          <Navbar name={name} />
           <Hero name={name} />
           <About/>
           <Projects />
           <Services />
           <Contact name={name}/>
           <Footer name={name} />
+          <ScrollToTop />
         </>
       )}
     </div>
