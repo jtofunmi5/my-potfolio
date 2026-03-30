@@ -18,10 +18,18 @@ const Projects = () => {
     },
     {
       title: "3D Avatar Portfolio",
-      description: "Custom VRChat models and 3D assets created using Blender and Unity.",
+      description: "Timeless furniture pieces that turn your house into a home",
       tech: ["Blender", "Unity", "3D Modeling"],
       link: "https://drive.google.com/drive/folders/1K45MxacSl21awdSsT9pkqYNJxnaFA2Ko",
       type: "Creative"
+    },
+
+    {
+      title: "Shine Luxury: Spatial Interior Suite",
+      description: "Custom VRChat models and 3D assets created using Blender and Unity.",
+      tech: ["React", "Tailwind CSS", "Vercel"],
+      link: "https://main-furniture-5h9c.vercel.app/",
+      type: "Enterprise"
     }
   ];
 
