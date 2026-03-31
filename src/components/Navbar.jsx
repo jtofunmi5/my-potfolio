@@ -5,15 +5,15 @@ const Navbar = ({ name }) => {
 
   return (
     <nav className="fixed top-0 w-full z-50 px-6 py-4">
-      {/* The Glass Container */}
+      
       <div className="max-w-7xl mx-auto bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-6 py-3 flex justify-between items-center shadow-2xl">
         
-        {/* Logo / Name */}
+        
         <div className="text-white font-bold text-2xl tracking-tighter">
          Welcome <span className="text-blue-500">'{name}'</span>
         </div>
 
-        {/* Desktop Menu */}
+        
         <ul className="hidden md:flex gap-8 text-slate-200 font-medium">
           <li 
              onClick={() => document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })}
@@ -32,7 +32,7 @@ const Navbar = ({ name }) => {
           className="hover:text-blue-400 cursor-pointer transition-colors">Contact</li>
         </ul>
 
-        {/* Action Button */}
+        
         <div className="hidden md:block">
           <button 
            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
@@ -41,7 +41,7 @@ const Navbar = ({ name }) => {
           </button>
         </div>
 
-        {/* Mobile Toggle */}
+       
         <button 
           className="md:hidden text-white"
           onClick={() => setIsOpen(!isOpen)}
@@ -53,7 +53,7 @@ const Navbar = ({ name }) => {
       </div>
 
 
-      {/* Mobile Menu Dropdown */}
+      
       {isOpen && (
         <div className="md:hidden mt-2 bg-slate-900/90 backdrop-blur-lg border border-white/10 rounded-2xl p-6 flex flex-col gap-4 text-white animate-in slide-in-from-top-5">
           <button 

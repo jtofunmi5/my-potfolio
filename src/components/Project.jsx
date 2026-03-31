@@ -6,7 +6,7 @@ const Projects = () => {
       title: "Full-Stack Appointment System",
       description: "A complete scheduling solution with real-time booking, automated emails, and a custom dashboard.",
       tech: ["React", "Node.js", "MongoDB", "Render","EXPRESS"],
-      link: "https://appointment-system-x165.vercel.app/", 
+      link: "https://appointment-system-rtoh.vercel.app/", 
       type: "Featured"
     },
     {
