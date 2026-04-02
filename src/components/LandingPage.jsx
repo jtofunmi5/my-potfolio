@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const LandingPage = ({ onProceed }) => {
+const LandingPage = ({ onProceed, isBtnLoading }) => {
   const [nameInput, setNameInput] = useState("");
 
   const handleSubmit = (e) => {
@@ -27,13 +27,20 @@ const LandingPage = ({ onProceed }) => {
               onChange={(e) => setNameInput(e.target.value)}
               placeholder="Enter your name"
               className="flex-1 px-8 py-5 text-gray-800 outline-none text-lg"
+              disabled={isBtnLoading}
             />
             <button 
-              type="submit"
-              className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 font-bold text-lg transition-all active:scale-95"
-            >
-              Proceed
-            </button>
+  type="submit"
+  disabled={isBtnLoading}
+  className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 font-bold text-lg transition-all active:scale-95 flex items-center justify-center min-w-[160px]"
+>
+  {isBtnLoading ? (
+    /* This div is the spinner */
+    <div className="h-6 w-6 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+  ) : (
+    "Proceed"
+  )}
+</button>
           </form>
           
           <p className="text-slate-400 font-medium">

@@ -1,44 +1,52 @@
-import React, { useState } from 'react';
-import LandingPage from './components/LandingPage'; // Your "What's Your Name" page
-import Hero from './components/Hero';
-import Navbar from './components/Navbar';
-import About from './components/About';
-import Projects from './components/Project';
-import Services from './components/Services';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import ScrollToTop from './components/Arrow';
+import React, { useState, lazy, Suspense } from 'react';
+import LandingPage from './components/LandingPage';
+import Spinner from './components/Spinner/Spinner';
+
+const Hero = lazy(() => import('./components/Hero'));
+const Navbar = lazy(() => import('./components/Navbar'));
+const About = lazy(() => import('./components/About'));
+const Projects = lazy(() => import('./components/Project'));
+const Services = lazy(() => import('./components/Services'));
+const Contact = lazy(() => import('./components/Contact'));
+const Footer = lazy(() => import('./components/Footer'));
+const ScrollToTop = lazy(() => import('./components/Arrow'));
 
 function App() {
   const [name, setName] = useState("");
   const [isEntered, setIsEntered] = useState(false);
+  const [isBtnLoading, setIsBtnLoading] = useState(false); // New state
 
   const handleProceed = (inputName) => {
     if (inputName.trim()) {
-      setName(inputName);
-      setIsEntered(true);
+      setIsBtnLoading(true); // Start button spinner
+
+      // Give it 1 second to look "processed" before switching
+      setTimeout(() => {
+        setName(inputName);
+        setIsEntered(true);
+        setIsBtnLoading(false);
+      }, 1000);
     }
   };
 
   return (
-
     <div className="min-h-screen bg-white">
       {!isEntered ? (
-        <LandingPage onProceed={handleProceed} />
+        // Pass the loading state down to the LandingPage
+        <LandingPage onProceed={handleProceed} isBtnLoading={isBtnLoading} />
       ) : (
-        <>
+        <Suspense fallback={<Spinner />}>
           <Navbar name={name} />
           <Hero name={name} />
-          <About/>
+          <About />
           <Projects />
           <Services />
-          <Contact name={name}/>
+          <Contact name={name} />
           <Footer name={name} />
           <ScrollToTop />
-        </>
+        </Suspense>
       )}
     </div>
   );
 }
-
 export default App;
