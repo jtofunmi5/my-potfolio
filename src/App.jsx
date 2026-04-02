@@ -1,6 +1,9 @@
 import React, { useState, lazy, Suspense } from 'react';
 import LandingPage from './components/LandingPage';
 import Spinner from './components/Spinner/Spinner';
+import Skeleton from './components/Spinner/Skeleton';
+import Loader from './components/Spinner/Loader';
+import CombinedLoader from './components/Spinner/CombinedLoader';
 
 const Hero = lazy(() => import('./components/Hero'));
 const Navbar = lazy(() => import('./components/Navbar'));
@@ -35,7 +38,7 @@ function App() {
         // Pass the loading state down to the LandingPage
         <LandingPage onProceed={handleProceed} isBtnLoading={isBtnLoading} />
       ) : (
-        <Suspense fallback={<Spinner />}>
+        <Suspense fallback={<CombinedLoader /> }>
           <Navbar name={name} />
           <Hero name={name} />
           <About />
