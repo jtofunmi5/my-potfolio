@@ -10,7 +10,7 @@ const Hero = ({ name }) => {
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
         style={{ 
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3)), url("/assets/HeroBg.png")` 
+          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3)), url("/assets/Screenshot 2026-03-17 131843.webp")` 
         }}
       ></div>
     
