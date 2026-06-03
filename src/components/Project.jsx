@@ -16,21 +16,30 @@ const Projects = () => {
       link: "#",
       type: "In Progress"
     },
+    
+    {
+      title: "Patient Dashboard Frontend",
+      description: "Frontend via API.",
+      tech: ["React", "Tailwind CSS", "Vercel"],
+      link: "https://patient-dashboard-cyan-sigma.vercel.app/",
+      type: "Dashboard"
+    },
+
+     {
+      title: "Shine Luxury: Spatial Interior Suite",
+      description: "Timeless furniture pieces that turn your house into a home",
+      tech: ["React", "Tailwind CSS", "Vercel"],
+      link: "https://main-furniture-5h9c.vercel.app/",
+      type: "Enterprise"
+    },
+
     {
       title: "3D Avatar Portfolio",
-      description: "Timeless furniture pieces that turn your house into a home",
+      description: "Custom VRChat models and 3D assets created using Blender and Unity.",
       tech: ["Blender", "Unity", "3D Modeling"],
       link: "https://drive.google.com/drive/folders/1K45MxacSl21awdSsT9pkqYNJxnaFA2Ko",
       type: "Creative"
     },
-
-    {
-      title: "Shine Luxury: Spatial Interior Suite",
-      description: "Custom VRChat models and 3D assets created using Blender and Unity.",
-      tech: ["React", "Tailwind CSS", "Vercel"],
-      link: "https://main-furniture-5h9c.vercel.app/",
-      type: "Enterprise"
-    }
   ];
 
   return (

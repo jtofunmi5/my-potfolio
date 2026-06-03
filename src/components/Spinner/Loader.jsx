@@ -7,13 +7,13 @@ NProgress.configure({ showSpinner: false, speed: 400 });
 
 const Loader = () => {
   useEffect(() => {
-    NProgress.start(); // Start the bar when this component mounts
+    NProgress.start(); 
     return () => {
-      NProgress.done(); // Stop it when the components load
+      NProgress.done(); 
     };
   }, []);
 
-  return null; // This component doesn't need to render anything itself
+  return null; 
 };
 
 export default Loader;
