@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
 const Contact = ({ name }) => {
-  const [state, setState] = useState({ submitting: false, success: false });
+  const [state, setState] = useState({ submitting: false, success: false, error: "" });
 
   const handleSubmit = async (e) => {
     e.preventDefault(); 
-    setState({ ...state, submitting: true });
+    setState({ submitting: true, success: false, error: "" });
 
     const formData = new FormData(e.target);
     
@@ -20,15 +20,14 @@ const Contact = ({ name }) => {
       });
 
       if (response.ok) {
-        setState({ submitting: false, success: true });
+        setState({ submitting: false, success: true, error: "" });
         e.target.reset(); 
       } else {
-        alert("Submission failed. Please try again.");
-        setState({ ...state, submitting: false });
+        setState({ submitting: false, success: false, error: "Submission failed. Please try again." });
       }
     } catch (error) {
       console.error(error);
-      setState({ ...state, submitting: false });
+      setState({ submitting: false, success: false, error: "Network error. Please check your connection and try again." });
     }
   };
 
@@ -36,7 +35,7 @@ const Contact = ({ name }) => {
     <motion.section 
       initial={{ opacity: 0, y: 50 }} 
       whileInView={{ opacity: 1, y: 0 }} 
-      viewport={{ once: true }} 
+      viewport={{ once: false, amount: 0.15 }} 
       transition={{ duration: 0.8, ease: "easeOut" }}
 
      id="contact" className="py-24 px-6 bg-slate-950 text-white relative overflow-hidden">
@@ -48,7 +47,9 @@ const Contact = ({ name }) => {
             Let's Connect, <span className="text-blue-500 underline decoration-blue-500/30 underline-offset-8 capitalize">{name}</span>
           </h2>
           {state.success ? (
-            <p className="mt-4 text-green-400 text-lg font-bold">Message received! I'll get back to you soon.</p>
+            <p role="status" className="mt-4 text-green-400 text-lg font-bold">Message received! I'll get back to you soon.</p>
+          ) : state.error ? (
+            <p role="alert" className="mt-4 text-red-400 text-lg font-medium">{state.error}</p>
           ) : (
             <p className="mt-4 text-slate-400 text-lg">Have a project in mind? Let’s make it happen.</p>
           )}
@@ -64,21 +65,21 @@ const Contact = ({ name }) => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="relative">
                  
-                  <input name="name" type="text" defaultValue={name} required className="w-full bg-transparent border-b-2 border-slate-700 py-3 outline-none focus:border-blue-500 transition-all peer text-white" />
-                  <label className="absolute left-0 top-3 text-slate-500 transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-blue-500 peer-valid:-top-4 peer-valid:text-xs">Your Name</label>
+                  <input id="contact-name" name="name" type="text" defaultValue={name} placeholder=" " required className="w-full bg-transparent border-b-2 border-slate-700 py-3 outline-none focus:border-blue-500 transition-all peer text-white" />
+                  <label htmlFor="contact-name" className="absolute left-0 -top-4 text-xs text-slate-400 transition-all pointer-events-none peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-slate-500 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-blue-500">Your Name</label>
                 </div>
                 
                 <div className="relative">
                   
-                  <input name="email" type="email" required className="w-full bg-transparent border-b-2 border-slate-700 py-3 outline-none focus:border-blue-500 transition-all peer text-white" />
-                  <label className="absolute left-0 top-3 text-slate-500 transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-blue-500 peer-valid:-top-4 peer-valid:text-xs">Email Address</label>
+                  <input id="contact-email" name="email" type="email" placeholder=" " required className="w-full bg-transparent border-b-2 border-slate-700 py-3 outline-none focus:border-blue-500 transition-all peer text-white" />
+                  <label htmlFor="contact-email" className="absolute left-0 -top-4 text-xs text-slate-400 transition-all pointer-events-none peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-slate-500 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-blue-500">Email Address</label>
                 </div>
               </div>
 
               <div className="relative pt-4">
                 
-                <textarea name="message" required rows="4" className="w-full bg-transparent border-b-2 border-slate-700 py-3 outline-none focus:border-blue-500 transition-all peer text-white resize-none"></textarea>
-                <label className="absolute left-0 top-7 text-slate-500 transition-all peer-focus:top-0 peer-focus:text-xs peer-focus:text-blue-500 peer-valid:top-0 peer-valid:text-xs">Project Details</label>
+                <textarea id="contact-message" name="message" placeholder=" " required rows="4" className="w-full bg-transparent border-b-2 border-slate-700 py-3 outline-none focus:border-blue-500 transition-all peer text-white resize-none"></textarea>
+                <label htmlFor="contact-message" className="absolute left-0 top-0 text-xs text-slate-400 transition-all pointer-events-none peer-placeholder-shown:top-7 peer-placeholder-shown:text-base peer-placeholder-shown:text-slate-500 peer-focus:top-0 peer-focus:text-xs peer-focus:text-blue-500">Project Details</label>
               </div>
 
               <button 

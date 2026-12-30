@@ -1,16 +1,78 @@
-# React + Vite
+# Charles.dev — Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio website for **Charles**, a Full-Stack Developer specializing in Next.js, PostgreSQL (Prisma/Neon), and the MERN stack, built with React, Vite, Tailwind CSS, and Framer Motion.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Personalized Welcome Gate** — Prompts visitors for their name to personalize the greeting across the navbar, hero, contact section, and footer.
+- **Responsive Navigation** — Glassmorphic fixed navbar with smooth section scrolling and a mobile drawer menu.
+- **Hero & Animations** — Full-screen hero section with split-and-assemble entrance transitions and bidirectional scroll-reveal animations powered by Framer Motion.
+- **About & Tech Stack** — Overview of background ("From Caregiving to Coding"), technical skills (Next.js, React, PostgreSQL, Prisma, Neon, Clerk, Zod, MERN), and freelance availability.
+- **Featured Projects** — Showcases live web applications and 3D avatar work:
+  - [School Management System](https://school-management-dun-seven.vercel.app/) — Next.js, Tailwind CSS, Prisma, PostgreSQL, Neon, Clerk, Zod
+  - [Full-Stack Appointment System](https://appointment-system-rtoh.vercel.app/) — React, Node.js, Express, MongoDB, Render
+  - [Patient Dashboard](https://patient-dashboard-cyan-sigma.vercel.app/) — React, Tailwind CSS, REST API, Vercel
+  - [Shine Luxury Interior Suite](https://main-furniture-5h9c.vercel.app/) — React, Tailwind CSS, Vercel
+  - [3D Avatar Portfolio](https://drive.google.com/drive/folders/1K45MxacSl21awdSsT9pkqYNJxnaFA2Ko) — Blender, Unity, 3D Modeling
+- **Services** — Highlights frontend, backend, and deployment offerings.
+- **Contact Form** — Integrated with Formspree with inline validation and status/error feedback.
+- **Lazy Loading & Feedback** — Code-split sections loaded with `React.lazy`, `Suspense`, and a top progress bar via `nprogress`.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework:** React 19 + Vite 8
+- **Styling:** Tailwind CSS 3
+- **Animation:** Framer Motion
+- **Icons & Progress Bar:** React Icons, NProgress
+- **Linting:** ESLint 9
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+3. **Run ESLint:**
+   ```bash
+   npm run lint
+   ```
+
+4. **Build for production:**
+   ```bash
+   npm run build
+   ```
+
+5. **Preview the production build:**
+   ```bash
+   npm run preview
+   ```
+
+## Project Structure
+
+```text
+├── public/                 # Static assets and favicon
+├── src/
+│   ├── components/
+│   │   ├── Spinner/        # Loading skeleton & progress bar
+│   │   ├── About.jsx
+│   │   ├── Arrow.jsx       # Scroll-to-top button
+│   │   ├── Contact.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Hero.jsx
+│   │   ├── LandingPage.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── Project.jsx
+│   │   └── Services.jsx
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── tailwind.config.js
+└── vite.config.js
+```

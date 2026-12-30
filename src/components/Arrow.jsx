@@ -29,7 +29,9 @@ const ScrollToTop = () => {
     <div className="fixed bottom-8 right-8 z-50">
       {isVisible && (
         <button
+          type="button"
           onClick={scrollToTop}
+          aria-label="Scroll to top"
           className="p-3 rounded-full bg-blue-600 text-white shadow-lg transition-all hover:scale-110 active:scale-95"
         >
           <BsArrowUp className="" />

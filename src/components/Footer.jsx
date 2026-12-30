@@ -27,9 +27,22 @@ const Footer = ({ name }) => {
 
         {/* Social Quick-Links */}
         <div className="flex gap-6">
-          <a href="#" className="hover:text-blue-500 transition-colors">GitHub</a>
-          <a href="#" className="hover:text-blue-500 transition-colors">LinkedIn</a>
-          <a href="#" className="hover:text-blue-500 transition-colors">Fiverr</a>
+          <a
+            href="https://github.com/jtofunmi5"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-blue-500 transition-colors"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.fiverr.com/ct935234"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-blue-500 transition-colors"
+          >
+            Fiverr
+          </a>
         </div>
 
       </div>

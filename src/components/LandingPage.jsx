@@ -51,7 +51,7 @@ const LandingPage = ({ onProceed, isBtnLoading }) => {
         
         <div className="flex-1 flex justify-center items-center">
           <img 
-            src="https://michaelking.vercel.app/static/media/what.d16afd4c83903a121ba5.png" 
+            src="/assets/welcome-illustration.png" 
             alt="Welcome Illustration" 
             className="w-full max-w-[400px] md:max-w-[500px] drop-shadow-2xl animate-pulse"
           />
