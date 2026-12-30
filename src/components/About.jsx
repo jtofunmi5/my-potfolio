@@ -1,27 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-};
+const smoothEase = [0.22, 1, 0.36, 1];
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.65,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
+const revealCard = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: false, amount: 0.05 },
+  transition: { duration: 0.6, delay, ease: smoothEase },
+});
 
 const About = () => {
   return (
@@ -30,22 +17,16 @@ const About = () => {
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: false, amount: 0.05 }}
+          transition={{ duration: 0.6, ease: smoothEase }}
           className="text-4xl md:text-5xl font-bold text-slate-900 mb-12 tracking-tight"
         >
           <span className="text-blue-600">ABOUT ME</span>
         </motion.h2>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false, amount: 0.15 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <motion.div
-            variants={cardVariants}
+            {...revealCard(0)}
             className="md:col-span-2 bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col justify-center"
           >
             <h3 className="text-2xl font-bold text-slate-800 mb-4">From Caregiving to Coding</h3>
@@ -55,7 +36,7 @@ const About = () => {
           </motion.div>
 
           <motion.div
-            variants={cardVariants}
+            {...revealCard(0.08)}
             className="bg-blue-900 p-8 rounded-3xl shadow-lg text-white"
           >
             <h3 className="text-2xl font-bold mb-4">My Tech Stack Skills</h3>
@@ -69,7 +50,7 @@ const About = () => {
           </motion.div>
 
           <motion.div
-            variants={cardVariants}
+            {...revealCard(0.12)}
             className="bg-slate-900 p-8 rounded-3xl text-white"
           >
             <h3 className="text-xl font-bold mb-2">Beyond the Terminal</h3>
@@ -79,7 +60,7 @@ const About = () => {
           </motion.div>
 
           <motion.div
-            variants={cardVariants}
+            {...revealCard(0.16)}
             className="md:col-span-2 bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex items-center justify-between"
           >
             <div>
@@ -90,7 +71,7 @@ const About = () => {
               <div className="h-4 w-4 bg-green-500 rounded-full"></div>
             </div>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

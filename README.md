@@ -2,6 +2,8 @@
 
 Personal portfolio website for **Charles**, a Full-Stack Developer specializing in Next.js, PostgreSQL (Prisma/Neon), and the MERN stack, built with React, Vite, Tailwind CSS, and Framer Motion.
 
+**Live Demo:** [https://my-potfolio-sand.vercel.app/](https://my-potfolio-sand.vercel.app/)
+
 ## Features
 
 - **Personalized Welcome Gate** — Prompts visitors for their name to personalize the greeting across the navbar, hero, contact section, and footer.

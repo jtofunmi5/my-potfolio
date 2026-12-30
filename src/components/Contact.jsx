@@ -35,7 +35,7 @@ const Contact = ({ name }) => {
     <motion.section 
       initial={{ opacity: 0, y: 50 }} 
       whileInView={{ opacity: 1, y: 0 }} 
-      viewport={{ once: false, amount: 0.15 }} 
+      viewport={{ once: false, amount: 0.05 }} 
       transition={{ duration: 0.8, ease: "easeOut" }}
 
      id="contact" className="py-24 px-6 bg-slate-950 text-white relative overflow-hidden">
