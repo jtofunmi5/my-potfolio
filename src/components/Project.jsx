@@ -3,39 +3,36 @@ import React from 'react';
 const Projects = () => {
   const projectData = [
     {
+      title: "School Management System",
+      description: "A full-stack school dashboard for managing students, teachers, parents, classes, subjects, events, and announcements with full CRUD operations.",
+      tech: ["Next.js", "JavaScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Zod"],
+      link: "https://school-management-dun-seven.vercel.app/",
+      type: "Live"
+    },
+    {
       title: "Full-Stack Appointment System",
-      description: "A complete scheduling solution with real-time booking, automated emails, and a custom dashboard.",
-      tech: ["React", "Node.js", "MongoDB", "Render","EXPRESS"],
-      link: "https://appointment-system-rtoh.vercel.app/", 
+      description: "A complete scheduling platform with real-time booking, automated email notifications, and a custom admin dashboard.",
+      tech: ["React", "Node.js", "Express", "MongoDB", "Render"],
+      link: "https://appointment-system-rtoh.vercel.app/",
       type: "Featured"
     },
     {
-      title: "Inventory Management System",
-      description: "An enterprise-grade IMS for tracking stock levels, orders, and sales with data visualization.",
-      tech: ["MERN Stack", "Tailwind CSS", "Mongoose"],
-      link: "#",
-      type: "In Progress"
-    },
-    
-    {
-      title: "Patient Dashboard Frontend",
-      description: "Frontend via API.",
-      tech: ["React", "Tailwind CSS", "Vercel"],
+      title: "Patient Dashboard",
+      description: "A responsive healthcare dashboard frontend that fetches and displays patient data from an external API.",
+      tech: ["React", "Tailwind CSS", "REST API", "Vercel"],
       link: "https://patient-dashboard-cyan-sigma.vercel.app/",
       type: "Dashboard"
     },
-
-     {
-      title: "Shine Luxury: Spatial Interior Suite",
-      description: "Timeless furniture pieces that turn your house into a home",
+    {
+      title: "Shine Luxury Interior Suite",
+      description: "A modern furniture and interior design website showcasing timeless pieces that turn a house into a home.",
       tech: ["React", "Tailwind CSS", "Vercel"],
       link: "https://main-furniture-5h9c.vercel.app/",
-      type: "Enterprise"
+      type: "E-Commerce"
     },
-
     {
       title: "3D Avatar Portfolio",
-      description: "Custom VRChat models and 3D assets created using Blender and Unity.",
+      description: "Custom VRChat avatars and 3D assets created and optimized using Blender and Unity.",
       tech: ["Blender", "Unity", "3D Modeling"],
       link: "https://drive.google.com/drive/folders/1K45MxacSl21awdSsT9pkqYNJxnaFA2Ko",
       type: "Creative"
@@ -77,7 +74,9 @@ const Projects = () => {
               </div>
 
               <a 
-                href={project.link} 
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center font-bold text-slate-900 group-hover:text-blue-600 transition-colors"
               >
                 View Project 
