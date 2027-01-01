@@ -37,7 +37,7 @@ const Projects = () => {
       title: "3D Avatar Portfolio",
       description: "Custom VRChat avatars and 3D assets created and optimized using Blender and Unity.",
       tech: ["Blender", "Unity", "3D Modeling"],
-      link: "https://drive.google.com/drive/folders/1K45MxacSl21awdSsT9pkqYNJxnaFA2Ko",
+      link: "https://drive.google.com/drive/folders/1phWHCeDQawFCIZbu5WGyCoLgDu5oHs6Z?usp=sharing",
       type: "Creative"
     },
   ];
